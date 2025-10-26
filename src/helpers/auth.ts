@@ -41,6 +41,10 @@ function timingSafeEqual(a: string, b: string): boolean {
 }
 
 async function getUserFormStore(username: string, password: string, env: Env): Promise<UserType | false> {
+	if (!username) {
+		return false;
+	}
+
 	const storedUserDetails = await env.AUTH.get(username);
 
 	if (!storedUserDetails) {

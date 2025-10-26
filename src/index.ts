@@ -15,6 +15,10 @@ export default {
 			authorizationRequired = false;
 		}
 
+		if(env.PUBLIC_ACCESS_TO_INDEX && env.PUBLIC_ACCESS_TO_JSON) {
+			authorizationRequired = false;
+		}
+
 		if(authorizationRequired) {
 			let ba = await authHelper.basicAuth(request, env, ctx)
 			if (ba instanceof Response) {
